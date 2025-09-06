@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Mindful Browsing</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="aura-popup">
+        <!-- Header -->
+        <div class="aura-header">
+            <h1>🌟 Aura</h1>
+            <p class="tagline">Scroll with Purpose</p>
+        </div>
+
+        <!-- Current Session -->
+        <div class="aura-card" id="current-session" style="display: none;">
+            <div class="card-header">
+                <h3>Current Session</h3>
+                <div class="session-timer" id="session-time">00:00</div>
+            </div>
+            <div class="session-details">
+                <div class="session-intention" id="session-intention"></div>
+                <div class="session-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="session-progress"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="end-session-btn" class="btn btn-danger">
+                <span class="btn-icon">⏹️</span>
+                <span>End Session</span>
+            </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="aura-card quick-stats">
+            <h3>Today's Overview</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="sessions-today">0</div>
+                    <div class="stat-label">Sessions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="time-today">0m</div>
+                    <div class="stat-label">Time</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="nudges-today">0</div>
+                    <div class="stat-label">Nudges</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Actions -->
+        <div class="action-buttons">
+            <button id="start-mindful-session" class="btn btn-primary">
+                <span class="btn-icon">🎯</span>
+                <span>Start Mindful Session</span>
+            </button>
+            <div class="btn-group">
+                <button id="view-analytics" class="btn btn-secondary" title="View Analytics">
+                    <span class="btn-icon">📊</span>
+                </button>
+                <button id="open-settings" class="btn btn-secondary" title="Settings">
+                    <span class="btn-icon">⚙️</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Session Complete Modal -->
+        <div id="session-complete-modal" class="modal">
+            <div class="modal-content">
+                <h3>Session Complete! 🎉</h3>
+                <p>How was your browsing experience?</p>
+                <div class="mood-buttons">
+                    <button class="mood-btn" data-mood="great">
+                        <span class="mood-emoji">😊</span>
+                        <span class="mood-label">Great</span>
+                    </button>
+                    <button class="mood-btn" data-mood="okay">
+                        <span class="mood-emoji">😐</span>
+                        <span class="mood-label">Okay</span>
+                    </button>
+                    <button class="mood-btn" data-mood="poor">
+                        <span class="mood-emoji">😔</span>
+                        <span class="mood-label">Not Good</span>
+                    </button>
+                </div>
+                <div class="modal-actions">
+                    <button id="continue-browsing" class="btn btn-secondary">Continue Browsing</button>
+                    <button id="take-break" class="btn btn-primary">Take a Break</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

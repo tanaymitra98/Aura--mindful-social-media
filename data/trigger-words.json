@@ -1,0 +1,5 @@
+{
+    "negative": ["hate", "ugly", "stupid", "failure", "worthless", "alone", "rejected", "angry", "sad", "depressed", "mob", "violence", "attack", "kill", "harm"],
+    "comparison": ["better than", "worse than", "richer than", "poorer than", "smarter than", "more successful than", "more attractive than"],
+    "time_wasters": ["endless", "binge", "scroll", "hours", "watching", "staring", "wasted time"]
+  }

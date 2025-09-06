@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Blocked Websites - Aura</title>
+    <link rel="stylesheet" href="options.css">
+    <style>
+        .blocked-sites-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .blocked-sites-container h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .blocked-sites-container h2::before {
+            content: '🚫';
+            font-size: 20px;
+        }
+        
+        .add-site-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .add-site-form input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .add-site-form input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+        }
+        
+        .add-site-form select,
+        .add-site-form button {
+            padding: 12px 15px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            background: var(--primary);
+            color: #000000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        
+        .add-site-form button:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+        }
+        
+        .add-site-form select {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        
+        .add-site-form select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+        }
+        
+        .blocked-list {
+            margin-top: 20px;
+        }
+        
+        .blocked-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .blocked-item:hover {
+            background: rgba(255, 107, 0, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .blocked-item .url {
+            flex: 1;
+            word-break: break-all;
+            padding-right: 15px;
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .blocked-item .time-remaining {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-right: 15px;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .blocked-item button {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .blocked-item button:hover {
+            background: #ff3333;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 77, 77, 0.3);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            background: var(--bg-light);
+            border-radius: 8px;
+            border: 2px dashed var(--border-color);
+            font-size: 16px;
+        }
+        
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .toggle-container span {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-right: 15px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .error-message {
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="blocked-sites-container">
+        <h2>Website Blocker</h2>
+        
+        <div class="toggle-container">
+            <label class="toggle-switch">
+                <input type="checkbox" id="blockingToggle" checked>
+                <span class="slider"></span>
+            </label>
+            <span id="blockingStatus">Website blocking is enabled</span>
+        </div>
+        
+        <div class="add-site-form">
+            <input type="text" id="siteUrl" placeholder="Enter website URL (e.g., facebook.com)">
+            <select id="blockTime">
+                <option value="15">Block for 15 minutes</option>
+                <option value="30">Block for 30 minutes</option>
+                <option value="60">Block for 1 hour</option>
+                <option value="240">Block for 4 hours</option>
+                <option value="720">Block for 12 hours</option>
+                <option value="1440">Block for 24 hours</option>
+                <option value="0">Block indefinitely</option>
+            </select>
+            <button id="addSite">Block Website</button>
+        </div>
+        
+        <div class="blocked-list" id="blockedList">
+            <div class="empty-state">
+                No websites are currently blocked.
+            </div>
+        </div>
+    </div>
+    
+    <script src="blocked-sites.js"></script>
+</body>
+</html>

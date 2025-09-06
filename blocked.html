@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Website Blocked - Aura</title>
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --primary-light: #FF8C42;
+            --bg-dark: #121212;
+            --bg-darker: #0A0A0A;
+            --bg-light: #1E1E1E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-darker);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: var(--bg-dark);
+            padding: 3rem 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .blocked-url {
+            background: var(--bg-light);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-family: monospace;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .blocked-url:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 0, 0.1);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #000000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .time-remaining {
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 14px;
+            background: var(--bg-light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem 1.5rem;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .icon {
+                font-size: 3rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚫</div>
+        <h1>Website Blocked</h1>
+        <p>This website has been blocked by Aura to help you stay focused and maintain your digital wellbeing.</p>
+        
+        <div class="blocked-url" id="blockedUrl">
+            Loading...
+        </div>
+        
+        <div>
+            <a href="#" id="goBack" class="btn">Go Back</a>
+            <a href="#" id="openOptions" class="btn btn-secondary">Manage Blocked Sites</a>
+        </div>
+        
+        <div class="time-remaining" id="timeRemaining"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get the blocked URL from the query parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const blockedUrl = urlParams.get('url') || 'this website';
+            
+            // Display the blocked URL
+            document.getElementById('blockedUrl').textContent = blockedUrl;
+            
+            // Go back button
+            document.getElementById('goBack').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.history.back();
+            });
+            
+            // Open options page
+            document.getElementById('openOptions').addEventListener('click', function(e) {
+                e.preventDefault();
+                chrome.runtime.sendMessage({ action: 'openOptions' });
+            });
+            
+            // Check if there's time remaining for this block
+            chrome.runtime.sendMessage(
+                { action: 'getBlockTimeRemaining', url: blockedUrl },
+                function(response) {
+                    if (response && response.timeRemaining) {
+                        const minutes = Math.ceil(response.timeRemaining / 60000);
+                        const hours = Math.floor(minutes / 60);
+                        const remainingMinutes = minutes % 60;
+                        
+                        let timeString = '';
+                        if (hours > 0) {
+                            timeString = `${hours} hour${hours > 1 ? 's' : ''} `;
+                        }
+                        if (remainingMinutes > 0 || hours === 0) {
+                            timeString += `${remainingMinutes} minute${remainingMinutes !== 1 ? 's' : ''}`;
+                        }
+                        
+                        document.getElementById('timeRemaining').textContent = 
+                            `This website will be unblocked in ${timeString}.`;
+                    }
+                }
+            );
+        });
+    </script>
+</body>
+</html>

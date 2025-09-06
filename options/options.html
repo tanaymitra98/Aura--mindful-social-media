@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Aura - Settings & Analytics</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="aura-options">
+        <header class="aura-header">
+            <h1>Aura</h1>
+            <nav class="aura-nav">
+                <button class="nav-btn active" data-tab="settings">Settings</button>
+                <button class="nav-btn" data-tab="blocker">Website Blocker</button>
+                <button class="nav-btn" data-tab="analytics">Analytics</button>
+                <button class="nav-btn" data-tab="insights">Insights</button>
+            </nav>
+        </header>
+        
+        <!-- Settings Tab -->
+        <div class="tab-content active" id="settings-tab">
+            <div class="settings-section">
+                <h2>Trigger Words</h2>
+                <p>Add words that you'd like to be warned about before seeing content.</p>
+                <div class="trigger-words-input">
+                    <input type="text" id="new-trigger-word" placeholder="Add trigger word...">
+                    <button id="add-trigger-word">Add</button>
+                </div>
+                <div class="trigger-words-list" id="trigger-words-list"></div>
+            </div>
+            
+            <div class="settings-section">
+                <h2>Default Session Settings</h2>
+                <div class="setting-row">
+                    <label for="default-time">Default session time (minutes):</label>
+                    <input type="number" id="default-time" min="5" max="60" value="15">
+                </div>
+                <div class="setting-row">
+                    <label for="nudge-frequency">Nudge sensitivity:</label>
+                    <select id="nudge-frequency">
+                        <option value="low">Low - Fewer nudges</option>
+                        <option value="medium" selected>Medium - Balanced</option>
+                        <option value="high">High - More mindful nudges</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h2>Notifications</h2>
+                <div class="setting-row">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="session-reminders" checked>
+                        <span class="toggle-slider"></span>
+                        Session end reminders
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="daily-insights" checked>
+                        <span class="toggle-slider"></span>
+                        Daily insights
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Website Blocker Tab -->
+        <div class="tab-content" id="blocker-tab">
+            <div class="settings-section">
+                <h2>Website Blocker</h2>
+                <p>Manage websites you want to block to help stay focused.</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <a href="blocked-sites.html" class="btn" style="display: inline-block; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 4px;">
+                        Open Website Blocker
+                    </a>
+                </div>
+                <p>Block distracting websites and set time limits to help you stay focused on what matters.</p>
+            </div>
+        </div>
+        
+        <!-- Analytics Tab -->
+        <div class="tab-content" id="analytics-tab">
+            <div class="analytics-overview">
+                <h2>Your Journey</h2>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-sessions">0</div>
+                        <div class="stat-label">Total Sessions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-time">0h</div>
+                        <div class="stat-label">Time Saved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avg-session">0m</div>
+                        <div class="stat-label">Avg Session</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="mindful-nudges">0</div>
+                        <div class="stat-label">Mindful Nudges</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>Usage Over Time</h3>
+                    <canvas id="usage-chart" width="400" height="200"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Mood Tracking</h3>
+                    <canvas id="mood-chart" width="400" height="200"></canvas>
+                </div>
+            </div>
+            
+            <div class="recent-sessions">
+                <h3>Recent Sessions</h3>
+                <div class="sessions-list" id="sessions-list"></div>
+            </div>
+        </div>
+        
+        <!-- Insights Tab -->
+        <div class="tab-content" id="insights-tab">
+            <div class="insights-container">
+                <h2>Personal Insights</h2>
+                <div class="insight-cards" id="insight-cards">
+                    <!-- Insights will be generated here -->
+                </div>
+                
+                <div class="challenges-section">
+                    <h3>This Week's Challenge</h3>
+                    <div class="current-challenge" id="current-challenge">
+                        <!-- Challenge will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="reflection-history">
+                    <h3>Reflection History</h3>
+                    <div class="reflections-list" id="reflections-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="options.js"></script>
+</body>
+</html>
